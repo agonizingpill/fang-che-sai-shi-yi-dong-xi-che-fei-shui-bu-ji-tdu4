@@ -2,10 +2,12 @@ from domain.wash_bays_model import wash_bays
 from domain.water_checks_model import water_checks
 from domain.overflow_cards_model import overflow_cards
 from domain.water_handoffs_model import water_handoffs
+from domain.waste_tanks_model import tank_reservations, waste_tanks
 
 FIXTURES = [
     (wash_bays, [{'code': 'BAY-P', 'tarp': 'LINER-07', 'rated_l': 240, 'rubber_intact': True},
  {'code': 'BAY-R', 'tarp': 'LINER-12', 'rated_l': 175, 'rubber_intact': False}]),
+    (waste_tanks, [{'code': 'TANK-1', 'capacity_l': 200.0}]),
     (water_checks, [{'code': 'WC-00',
   'bay': 'BAY-P',
   'expected_l': 41.0,
@@ -233,4 +235,21 @@ FIXTURES = [
   'full_bucket': 'DR-09',
   'empty_code': 'EMP-09',
   'receiver': '壶门卫生组'}]),
+    (tank_reservations, [{'code': 'RSV-0',
+  'tank': 'TANK-1',
+  'bay': 'BAY-P',
+  'planned_l': 44.0,
+  'reserved_l': 42.9741,
+  'actual_l': None,
+  'state': '已预留',
+  'forecast': {'upper_bound_l': 42.9741,
+   'point_estimate_l': 42.1371,
+   'intercept': -4.310646,
+   'slope': 1.055631,
+   'std_err_l': 0.476905,
+   't_critical': 1.690924,
+   'sample_size': 36,
+   'confidence': 0.95,
+   'planned_l': 44.0,
+   'reserved_l': 42.9741}}]),
 ]
